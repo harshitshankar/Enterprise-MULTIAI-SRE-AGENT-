@@ -1,0 +1,201 @@
+/* ============================================================
+   index.css — Global Styles and Tailwind Configuration
+   ============================================================
+   This file controls how the app LOOKS.
+   It imports Tailwind CSS and defines our custom dark theme colors.
+
+   Think of CSS as the "paint and layout" of the website.
+   ============================================================ */
+
+/* Import Tailwind CSS.
+   This single line enables all Tailwind utility classes like
+   flex, grid, bg-blue-500, text-white, p-4, rounded-xl, etc. */
+@import "tailwindcss";
+
+/* ============================================================
+   Custom Theme Colors
+   ============================================================
+   We define our own color names so the app has a consistent
+   "enterprise dark mode" look. These colors can be used in JSX
+   like: className="bg-bg-card text-text-primary"
+
+   --color-NAME: #HEXCODE;
+   ============================================================ */
+
+@theme {
+  /* Background colors — different layers of darkness */
+  --color-bg-primary: #0a0e17;    /* Darkest background (page) */
+  --color-bg-secondary: #111827;   /* Header/footer background */
+  --color-bg-tertiary: #1a2332;    /* Active/highlight background */
+  --color-bg-card: #151d2b;        /* Card/panel background */
+  --color-bg-hover: #1e293b;       /* Hover state background */
+
+  /* Border colors */
+  --color-border-primary: #1e3a5f; /* Highlighted borders */
+  --color-border-secondary: #2d3748; /* Normal borders */
+
+  /* Accent colors — used for buttons, icons, highlights */
+  --color-accent-blue: #3b82f6;    /* Primary blue */
+  --color-accent-cyan: #06b6d4;    /* Cyan/teal */
+  --color-accent-emerald: #10b981; /* Green (success/healthy) */
+  --color-accent-amber: #f59e0b;   /* Orange/yellow (warning) */
+  --color-accent-red: #ef4444;     /* Red (critical/errors) */
+  --color-accent-purple: #8b5cf6;  /* Purple (KEDB/magic) */
+
+  /* Text colors */
+  --color-text-primary: #f1f5f9;   /* Main headings */
+  --color-text-secondary: #94a3b8; /* Body text */
+  --color-text-muted: #64748b;     /* Subtle/helper text */
+}
+
+/* ============================================================
+   Custom Scrollbar Styling
+   ============================================================
+   This changes how scrollbars look on Chrome/Edge/Safari.
+   It makes them slim and dark to match our theme. */
+
+::-webkit-scrollbar {
+  width: 6px;   /* Vertical scrollbar width */
+  height: 6px;  /* Horizontal scrollbar height */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary); /* Scrollbar track color */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-primary); /* The draggable part */
+  border-radius: 3px; /* Rounded scrollbar thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-blue); /* Blue when hovering scrollbar */
+}
+
+/* ============================================================
+   Custom Animations
+   ============================================================
+   Animations make things move. We define a few reusable ones. */
+
+/* pulse-glow: Makes an element glow on and off (used for alerts) */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
+}
+
+/* slide-in: Moves an element up slightly while fading in */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Utility classes for animations
+   ============================================================
+   These let us use className="animate-pulse-glow" in components. */
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+/* ============================================================
+   Markdown Content Styling
+   ============================================================
+   The agents output text that looks like Markdown (headers, lists,
+   code blocks). These rules style that content nicely. */
+
+.markdown-content h2 {
+  font-size: 1.25rem;       /* Larger text */
+  font-weight: 700;         /* Bold */
+  color: var(--color-text-primary);
+  margin-top: 1rem;         /* Space above */
+  margin-bottom: 0.5rem;    /* Space below */
+}
+
+.markdown-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-accent-cyan); /* Cyan for subheaders */
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.markdown-content p {
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+  line-height: 1.6;         /* More space between lines */
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 1.25rem;    /* Indent lists */
+  margin-bottom: 0.5rem;
+}
+
+.markdown-content li {
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.markdown-content code {
+  background: var(--color-bg-primary);
+  color: var(--color-accent-cyan);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.markdown-content pre {
+  background: var(--color-bg-primary);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;         /* Allow horizontal scroll for long code */
+  margin: 0.5rem 0;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse; /* Single-line borders */
+  margin: 0.5rem 0;
+}
+
+.markdown-content th,
+.markdown-content td {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-border-secondary);
+  font-size: 0.875rem;
+}
+
+.markdown-content th {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-align: left;
+}
+
+.markdown-content td {
+  color: var(--color-text-secondary);
+}
+
+/* Chart bar transition effect */
+.chart-bar {
+  transition: height 0.5s ease-out; /* Smooth height changes */
+}
+
+/* Base body styles */
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  /* Use Inter font if available, fall back to system fonts */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
